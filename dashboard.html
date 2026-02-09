@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | TradeZella Journal Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body class="app-shell" data-page="dashboard">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">TZ</div>
+      <div>
+        <h1>TradeZella</h1>
+        <p>Journal Pro</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      <a href="trades.html" class="nav-link">Trades</a>
+      <a href="analytics.html" class="nav-link">Analytics</a>
+      <a href="settings.html" class="nav-link">Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn primary" id="add-trade-shortcut">+ Add Trade</button>
+      <p class="muted">Last sync: <span id="last-sync">Just now</span></p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      <div>
+        <h2>Dashboard</h2>
+        <p class="muted">Performance overview and calendar heatmap.</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="pill">All Accounts</div>
+        <button class="btn ghost" id="open-filters">Filters</button>
+        <button class="btn" id="export-dashboard">Export</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="card kpi">
+        <span>Total P/L</span>
+        <strong id="kpi-pl">$0.00</strong>
+        <small class="muted" id="kpi-pl-sub">Net performance</small>
+      </div>
+      <div class="card kpi">
+        <span>Win Rate</span>
+        <strong id="kpi-win">0%</strong>
+        <small class="muted">Wins / Total</small>
+      </div>
+      <div class="card kpi">
+        <span>Total Trades</span>
+        <strong id="kpi-trades">0</strong>
+        <small class="muted">Closed positions</small>
+      </div>
+      <div class="card kpi">
+        <span>Average R:R</span>
+        <strong id="kpi-rr">0.00</strong>
+        <small class="muted">Reward to risk</small>
+      </div>
+      <div class="card kpi">
+        <span>Profit Factor</span>
+        <strong id="kpi-pf">0.00</strong>
+        <small class="muted">Gross win / loss</small>
+      </div>
+      <div class="card kpi">
+        <span>Expectancy</span>
+        <strong id="kpi-exp">$0.00</strong>
+        <small class="muted">Avg trade outcome</small>
+      </div>
+      <div class="card kpi">
+        <span>Best Pair</span>
+        <strong id="kpi-best-pair">-</strong>
+        <small class="muted">Highest net P/L</small>
+      </div>
+      <div class="card kpi">
+        <span>Best Strategy</span>
+        <strong id="kpi-best-strategy">-</strong>
+        <small class="muted">Highest win rate</small>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card chart-card">
+        <div class="card-header">
+          <h3>Equity Curve</h3>
+          <span class="muted">Cumulative balance</span>
+        </div>
+        <canvas id="equity-curve" height="160"></canvas>
+      </div>
+      <div class="card chart-card">
+        <div class="card-header">
+          <h3>Win Rate</h3>
+          <span class="muted">Wins vs losses</span>
+        </div>
+        <canvas id="win-rate" height="160"></canvas>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card chart-card">
+        <div class="card-header">
+          <h3>Pair Performance</h3>
+          <span class="muted">Top instruments</span>
+        </div>
+        <canvas id="pair-performance" height="180"></canvas>
+      </div>
+      <div class="card chart-card">
+        <div class="card-header">
+          <h3>Strategy Performance</h3>
+          <span class="muted">Strategy win rate</span>
+        </div>
+        <canvas id="strategy-performance" height="180"></canvas>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card chart-card">
+        <div class="card-header">
+          <h3>Monthly Performance</h3>
+          <span class="muted">Net profit by month</span>
+        </div>
+        <canvas id="monthly-performance" height="180"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h3>Calendar Heatmap</h3>
+          <div class="heatmap-nav">
+            <button class="icon-btn" id="prev-month">◀</button>
+            <span id="heatmap-month">April 2025</span>
+            <button class="icon-btn" id="next-month">▶</button>
+          </div>
+        </div>
+        <div id="heatmap" class="heatmap"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="day-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="day-modal-title">Day Details</h3>
+        <button class="icon-btn" data-close>✕</button>
+      </div>
+      <div id="day-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="chart.min.js"></script>
+  <script type="module" src="charts.js"></script>
+  <script type="module" src="heatmap.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

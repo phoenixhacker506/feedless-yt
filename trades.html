@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trades | TradeZella Journal Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="trades.css" />
+</head>
+<body class="app-shell" data-page="trades">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">TZ</div>
+      <div>
+        <h1>TradeZella</h1>
+        <p>Journal Pro</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="trades.html" class="nav-link active">Trades</a>
+      <a href="analytics.html" class="nav-link">Analytics</a>
+      <a href="settings.html" class="nav-link">Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn primary" id="add-trade-shortcut">+ Add Trade</button>
+      <p class="muted">Shortcut: <span class="pill">N</span></p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      <div>
+        <h2>Trades</h2>
+        <p class="muted">Track, filter, and review every trade.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="open-import">Import</button>
+        <button class="btn ghost" id="open-export">Export</button>
+      </div>
+    </header>
+
+    <section class="filters">
+      <div class="filter-group">
+        <label for="search">Search</label>
+        <input type="text" id="search" placeholder="Search notes, instrument, strategy" />
+      </div>
+      <div class="filter-group">
+        <label for="filter-date">Date range</label>
+        <input type="date" id="filter-start" />
+        <input type="date" id="filter-end" />
+      </div>
+      <div class="filter-group">
+        <label for="filter-pair">Pair</label>
+        <select id="filter-pair"></select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-strategy">Strategy</label>
+        <select id="filter-strategy"></select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-session">Session</label>
+        <select id="filter-session">
+          <option value="">All</option>
+          <option value="London">London</option>
+          <option value="New York">New York</option>
+          <option value="Asia">Asia</option>
+          <option value="Sydney">Sydney</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-result">Result</label>
+        <select id="filter-result">
+          <option value="">All</option>
+          <option value="win">Win</option>
+          <option value="loss">Loss</option>
+          <option value="breakeven">Breakeven</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button class="btn ghost" id="reset-filters">Reset</button>
+        <button class="btn" id="apply-filters">Apply</button>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-header">
+        <h3>Trade Journal</h3>
+        <div class="table-actions">
+          <span class="muted" id="trade-count">0 trades</span>
+          <button class="btn primary" id="add-trade">+ Add Trade</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="date">Date</th>
+              <th data-sort="instrument">Instrument</th>
+              <th data-sort="side">Side</th>
+              <th data-sort="entry">Entry</th>
+              <th data-sort="exit">Exit</th>
+              <th data-sort="pl">P/L</th>
+              <th data-sort="rr">R:R</th>
+              <th data-sort="strategy">Strategy</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="trade-table"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button class="btn ghost" id="prev-page">Previous</button>
+        <span class="muted" id="page-info">Page 1</span>
+        <button class="btn ghost" id="next-page">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="trade-modal" class="modal">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h3 id="trade-modal-title">Add Trade</h3>
+        <button class="icon-btn" data-close>✕</button>
+      </div>
+      <form id="trade-form" class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" name="date" required />
+          </div>
+          <div class="form-group">
+            <label>Time *</label>
+            <input type="time" name="time" required />
+          </div>
+          <div class="form-group">
+            <label>Instrument *</label>
+            <input type="text" name="instrument" placeholder="EURUSD" required />
+          </div>
+          <div class="form-group">
+            <label>Buy/Sell *</label>
+            <select name="side" required>
+              <option value="Buy">Buy</option>
+              <option value="Sell">Sell</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Entry Price *</label>
+            <input type="number" step="0.0001" name="entry" required />
+          </div>
+          <div class="form-group">
+            <label>Exit Price *</label>
+            <input type="number" step="0.0001" name="exit" required />
+          </div>
+          <div class="form-group">
+            <label>Stop Loss *</label>
+            <input type="number" step="0.0001" name="stopLoss" required />
+          </div>
+          <div class="form-group">
+            <label>Take Profit</label>
+            <input type="number" step="0.0001" name="takeProfit" />
+          </div>
+          <div class="form-group">
+            <label>Lot Size *</label>
+            <input type="number" step="0.01" name="lotSize" required />
+          </div>
+          <div class="form-group">
+            <label>Risk % *</label>
+            <input type="number" step="0.01" name="risk" required />
+          </div>
+          <div class="form-group">
+            <label>Reward %</label>
+            <input type="number" step="0.01" name="reward" />
+          </div>
+          <div class="form-group">
+            <label>Strategy</label>
+            <input type="text" name="strategy" />
+          </div>
+          <div class="form-group">
+            <label>Session</label>
+            <select name="session">
+              <option value="">-</option>
+              <option value="London">London</option>
+              <option value="New York">New York</option>
+              <option value="Asia">Asia</option>
+              <option value="Sydney">Sydney</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Emotion</label>
+            <input type="text" name="emotion" placeholder="Calm, Focused" />
+          </div>
+          <div class="form-group">
+            <label>Trade Type</label>
+            <input type="text" name="tradeType" placeholder="Breakout" />
+          </div>
+          <div class="form-group">
+            <label>Notes</label>
+            <textarea name="notes" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Screenshot Upload</label>
+            <input type="file" name="screenshots" id="screenshots" multiple accept="image/*" />
+            <div class="helper">Screenshots stored in IndexedDB</div>
+          </div>
+        </div>
+        <div class="calculated">
+          <div>
+            <span>Auto P/L</span>
+            <strong id="calc-pl">$0.00</strong>
+          </div>
+          <div>
+            <span>Auto R:R</span>
+            <strong id="calc-rr">0.00</strong>
+          </div>
+          <div>
+            <span>Auto Risk</span>
+            <strong id="calc-risk">0%</strong>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" type="button" data-close>Cancel</button>
+          <button class="btn primary" type="submit">Save Trade</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="trade-detail-modal" class="modal">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h3>Trade Details</h3>
+        <button class="icon-btn" data-close>✕</button>
+      </div>
+      <div id="trade-detail-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="import-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Import Trades</h3>
+        <button class="icon-btn" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="file" id="import-file" accept=".csv,.json" />
+        <div class="radio-group">
+          <label><input type="radio" name="import-mode" value="merge" checked /> Merge</label>
+          <label><input type="radio" name="import-mode" value="replace" /> Replace</label>
+        </div>
+        <button class="btn primary" id="import-confirm">Import</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="export-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Export Data</h3>
+        <button class="icon-btn" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <button class="btn" id="export-csv">Export CSV</button>
+        <button class="btn" id="export-json">Export JSON</button>
+        <button class="btn ghost" id="export-full">Full Backup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script type="module" src="importExport.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

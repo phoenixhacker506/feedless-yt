@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings | TradeZella Journal Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-shell" data-page="settings">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">TZ</div>
+      <div>
+        <h1>TradeZella</h1>
+        <p>Journal Pro</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="trades.html" class="nav-link">Trades</a>
+      <a href="analytics.html" class="nav-link">Analytics</a>
+      <a href="settings.html" class="nav-link active">Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn primary" id="add-trade-shortcut">+ Add Trade</button>
+      <p class="muted">Customize your journal</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      <div>
+        <h2>Settings</h2>
+        <p class="muted">Personalize your trading journal.</p>
+      </div>
+    </header>
+
+    <section class="grid-2">
+      <div class="card">
+        <h3>Preferences</h3>
+        <form id="settings-form" class="form-grid">
+          <div class="form-group">
+            <label>Currency</label>
+            <select name="currency">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="JPY">JPY</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Default Risk %</label>
+            <input type="number" step="0.01" name="defaultRisk" />
+          </div>
+          <div class="form-group">
+            <label>Default Lot Size</label>
+            <input type="number" step="0.01" name="defaultLot" />
+          </div>
+          <div class="form-group">
+            <label>Theme Mode</label>
+            <select name="theme">
+              <option value="dark">Dark</option>
+              <option value="darker">Midnight</option>
+            </select>
+          </div>
+          <button class="btn primary" type="submit">Save Settings</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Data Management</h3>
+        <div class="stack">
+          <button class="btn" id="backup-json">Export JSON Backup</button>
+          <button class="btn" id="backup-csv">Export Trades CSV</button>
+          <button class="btn ghost" id="backup-full">Full Backup (JSON + Screenshots)</button>
+          <button class="btn danger" id="reset-data">Reset All Data</button>
+        </div>
+        <div class="stack">
+          <label class="muted">Restore Backup</label>
+          <input type="file" id="restore-file" accept=".json" />
+          <button class="btn" id="restore-backup">Restore</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script type="module" src="importExport.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

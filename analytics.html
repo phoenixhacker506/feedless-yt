@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics | TradeZella Journal Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="analytics.css" />
+</head>
+<body class="app-shell" data-page="analytics">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">TZ</div>
+      <div>
+        <h1>TradeZella</h1>
+        <p>Journal Pro</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="trades.html" class="nav-link">Trades</a>
+      <a href="analytics.html" class="nav-link active">Analytics</a>
+      <a href="settings.html" class="nav-link">Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn primary" id="add-trade-shortcut">+ Add Trade</button>
+      <p class="muted">Insights updated live</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      <div>
+        <h2>Analytics</h2>
+        <p class="muted">Deep-dive into your trading performance.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="export-analytics">Export</button>
+      </div>
+    </header>
+
+    <section class="analytics-grid">
+      <div class="card">
+        <h3>Win Rate per Pair</h3>
+        <canvas id="pair-winrate" height="160"></canvas>
+      </div>
+      <div class="card">
+        <h3>Win Rate per Strategy</h3>
+        <canvas id="strategy-winrate" height="160"></canvas>
+      </div>
+      <div class="card">
+        <h3>Profit per Session</h3>
+        <canvas id="session-profit" height="160"></canvas>
+      </div>
+      <div class="card">
+        <h3>Best & Worst Day</h3>
+        <div class="analytics-summary">
+          <div>
+            <span class="muted">Best Day</span>
+            <strong id="best-day">-</strong>
+          </div>
+          <div>
+            <span class="muted">Worst Day</span>
+            <strong id="worst-day">-</strong>
+          </div>
+        </div>
+        <div class="analytics-summary">
+          <div>
+            <span class="muted">Average Win</span>
+            <strong id="avg-win">$0.00</strong>
+          </div>
+          <div>
+            <span class="muted">Average Loss</span>
+            <strong id="avg-loss">$0.00</strong>
+          </div>
+        </div>
+        <div class="analytics-summary">
+          <div>
+            <span class="muted">Expectancy</span>
+            <strong id="expectancy">$0.00</strong>
+          </div>
+          <div>
+            <span class="muted">Profit Factor</span>
+            <strong id="profit-factor">0.00</strong>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Equity Curve</h3>
+        <canvas id="analytics-equity" height="180"></canvas>
+      </div>
+      <div class="card">
+        <h3>Monthly Performance</h3>
+        <canvas id="analytics-monthly" height="180"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="chart.min.js"></script>
+  <script type="module" src="charts.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
