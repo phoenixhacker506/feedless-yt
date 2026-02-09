@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradeZella Journal Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-shell" data-page="home">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">TZ</div>
+      <div>
+        <h1>TradeZella</h1>
+        <p>Journal Pro</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="trades.html" class="nav-link">Trades</a>
+      <a href="analytics.html" class="nav-link">Analytics</a>
+      <a href="settings.html" class="nav-link">Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn primary" id="add-trade-shortcut">+ Add Trade</button>
+      <p class="muted">Offline-ready trading journal.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      <div>
+        <h2>Welcome back</h2>
+        <p class="muted">Your professional offline trading journal.</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="pill">Offline Mode</div>
+        <button class="btn ghost" id="export-quick">Quick Export</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h3>TradeZella-inspired experience</h3>
+        <p>Track every trade, review performance, and unlock deep analytics with local-first storage.</p>
+        <div class="hero-actions">
+          <a href="dashboard.html" class="btn primary">Open Dashboard</a>
+          <a href="trades.html" class="btn">Add Your First Trade</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="stat">
+          <span>Total P/L</span>
+          <strong id="hero-pl">$0.00</strong>
+        </div>
+        <div class="stat">
+          <span>Win Rate</span>
+          <strong id="hero-winrate">0%</strong>
+        </div>
+        <div class="stat">
+          <span>Total Trades</span>
+          <strong id="hero-trades">0</strong>
+        </div>
+        <div class="stat">
+          <span>Profit Factor</span>
+          <strong id="hero-pf">0.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="card">
+        <h4>Built for offline power</h4>
+        <p class="muted">Every trade is stored locally with LocalStorage and IndexedDB for screenshots.</p>
+      </div>
+      <div class="card">
+        <h4>Professional analytics</h4>
+        <p class="muted">Equity curve, win rate, and strategy insights help you refine your edge.</p>
+      </div>
+      <div class="card">
+        <h4>Import & export ready</h4>
+        <p class="muted">Full CSV/JSON portability with merge or replace options.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

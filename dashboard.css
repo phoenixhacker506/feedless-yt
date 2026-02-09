@@ -1,0 +1,15 @@
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.heatmap .weekday {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(32px, 1fr));
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
